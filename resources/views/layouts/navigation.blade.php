@@ -1,43 +1,106 @@
 @php
+    use Illuminate\Support\Str;
+
     $navSections = [
-        ['label' => 'Dashboard', 'icon' => 'fa-regular fa-house', 'route' => 'dashboard'],
-        ['label' => 'Knowledge', 'icon' => 'fa-regular fa-house', 'route' => null],
-        ['label' => 'Setting', 'icon' => 'fa-regular fa-house', 'route' => null],
-        ['label' => 'User', 'icon' => 'fa-regular fa-user', 'route' => 'users.index'],
+        ['label' => 'Dashboard', 'icon' => 'fa-regular fa-house', 'route' => 'dashboard', 'active' => 'dashboard'],
+        [
+            'label' => 'Knowledge',
+            'icon' => 'fa-solid fa-book',
+            'route' => 'knowledge.index',
+            'active' => 'knowledge.*',
+            'children' => [
+                ['label' => 'Knowledge List', 'route' => 'knowledge.index', 'active' => 'knowledge.index'],
+                [
+                    'label' => 'Suggestions',
+                    'route' => 'knowledge.suggestions.index',
+                    'active' => 'knowledge.suggestions.*',
+                ],
+            ],
+        ],
+        [
+            'label' => 'Log',
+            'icon' => 'fa-solid fa-terminal text-white',
+            'route' => 'logs.index',
+            'active' => 'logs.*',
+        ],
+        ['label' => 'User', 'icon' => 'fa-regular fa-user', 'route' => 'users.index', 'active' => 'users.*'],
     ];
 @endphp
 
 @section('sidebar')
-    <div class="relative md:w-64">
+    <div class="relative md:w-60">
         <div id="mobile-overlay"
             class="fixed inset-0 z-30 bg-black/60 opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"
             aria-hidden="true"></div>
         <aside id="sidebar"
-            class="fixed inset-y-0 left-0 z-40 flex w-64 h-full -translate-x-full flex-col border-r border-slate-800/60 bg-gray-950/90 backdrop-blur transition-transform duration-200 md:sticky md:top-0 md:h-screen md:translate-x-0 md:bg-gray-950/80 md:border-r md:border-slate-800/60">
-            <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-800/60">
+            class="fixed inset-y-0 left-0 z-40 flex w-60 h-full -translate-x-full flex-col border-r border-slate-800/70 bg-[#0e0f12] transition-transform duration-200 md:sticky md:top-0 md:h-screen md:translate-x-0 md:border-r md:border-slate-800/70">
+            <div class="flex items-center gap-3 px-4 border-b border-slate-800/70 min-h-17 bg-[#101216]">
                 <span
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-cyan-500 to-emerald-400 text-white font-semibold">BP</span>
-                <div>
-                    <p class="text-xs text-slate-200/80">Bias23</p>
-                    <h2 class="text-lg font-semibold text-slate-50">Backpanel</h2>
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-white text-sm font-semibold">BP</span>
+                <div class="leading-tight">
+                    <h2 class="text-lg font-semibold text-slate-50">BiAS23</h2>
+                    <p class="text-[11px] uppercase text-slate-300/70">Backpanel</p>
                 </div>
             </div>
 
             <div class="mt-3">
-                <nav class="space-y-2 px-3">
+                <nav class="space-y-1 px-3 pb-4">
                     @foreach ($navSections as $item)
                         @php
-                            $isActive = $item['route'] ? request()->routeIs($item['route']) : false;
-                            $href = $item['route'] ? route($item['route']) : '#';
+                            $itemPattern = $item['active'] ?? ($item['route'] ?? '');
+                            $isActive = $itemPattern ? request()->routeIs($itemPattern) : false;
+                            $hasChildren = !empty($item['children']);
+                            $childActive = $hasChildren
+                                ? collect($item['children'])->contains(
+                                    fn($c) => request()->routeIs($c['active'] ?? $c['route']),
+                                )
+                                : false;
+                            $isOpen = $isActive || $childActive;
+                            $collapseId = $hasChildren ? 'collapse-' . Str::slug($item['label']) : null;
                         @endphp
-                        <a href="{{ $href }}"
-                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-emerald-500/10 hover:text-white {{ $isActive ? 'bg-emerald-500/15 text-white border border-emerald-500/30' : 'text-slate-200/80 border border-transparent' }}">
-                            <span
-                                class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800/70 text-slate-100 text-xs font-semibold">
-                                <i class="{{ $item['icon'] }}"></i>
-                            </span>
-                            {{ $item['label'] }}
-                        </a>
+                        <div class="space-y-1 rounded-lg px-1 py-1">
+                            <div class="flex items-center justify-between gap-2">
+                                @if ($hasChildren)
+                                    <div data-collapse-toggle="{{ $collapseId }}"
+                                        class="group flex flex-1 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium cursor-pointer transition hover:bg-slate-800/70 hover:text-white {{ $isOpen ? 'bg-slate-800 text-white border border-slate-700' : 'text-slate-200/80 border border-transparent' }}"
+                                        aria-expanded="{{ $isOpen ? 'true' : 'false' }}"
+                                        aria-controls="{{ $collapseId }}">
+                                        <span
+                                            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900/80 text-slate-200 text-xs font-semibold">
+                                            <i class="{{ $item['icon'] }}"></i>
+                                        </span>
+                                        <span class="flex-1 text-left">{{ $item['label'] }}</span>
+                                        <i
+                                            class="fa-solid fa-chevron-{{ $isOpen ? 'up' : 'down' }} text-[11px] text-slate-300/80 group-hover:text-white chevron-icon"></i>
+                                    </div>
+                                @else
+                                    <a href="{{ route($item['route']) }}"
+                                        class="group flex flex-1 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-slate-800/70 hover:text-white {{ $isActive ? 'bg-slate-800 text-white border border-slate-700 active' : 'text-slate-200/80 border border-transparent' }}">
+                                        <span
+                                            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900/80 text-slate-200 text-xs font-semibold transition group-hover:bg-slate-800 group-hover:text-white">
+                                            <i class="{{ $item['icon'] }}"></i>
+                                        </span>
+                                        <span class="flex-1">{{ $item['label'] }}</span>
+                                    </a>
+                                @endif
+                            </div>
+                            @if ($hasChildren)
+                                <div id="{{ $collapseId }}"
+                                    class="{{ $isOpen ? 'block' : 'hidden' }} ml-3 space-y-1 border-l border-slate-800/70 pl-3"
+                                    data-collapse-panel>
+                                    @foreach ($item['children'] as $child)
+                                        @php
+                                            $childPattern = $child['active'] ?? $child['route'];
+                                            $childActive = request()->routeIs($childPattern);
+                                        @endphp
+                                        <a href="{{ route($child['route']) }}"
+                                            class="block rounded-lg px-3 py-2 text-[13px] font-medium transition hover:bg-slate-800/70 hover:text-white {{ $childActive ? 'bg-slate-800 text-white border border-slate-700 active' : 'text-slate-300/80 border border-transparent' }}">
+                                            {{ $child['label'] }}
+                                        </a>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </div>
                     @endforeach
                 </nav>
             </div>
@@ -218,6 +281,23 @@
                     }
                 });
             }
+
+            // collapse submenu
+            document.querySelectorAll('[data-collapse-toggle]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-collapse-toggle');
+                    const panel = targetId ? document.getElementById(targetId) : null;
+                    if (!panel) return;
+                    const isOpen = !panel.classList.contains('hidden');
+                    panel.classList.toggle('hidden', isOpen);
+                    btn.setAttribute('aria-expanded', String(!isOpen));
+                    const icon = btn.querySelector('.chevron-icon');
+                    if (icon) {
+                        icon.classList.toggle('fa-chevron-up', !isOpen);
+                        icon.classList.toggle('fa-chevron-down', isOpen);
+                    }
+                });
+            });
         });
     </script>
 @endpush

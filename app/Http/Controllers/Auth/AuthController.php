@@ -3,8 +3,12 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Knowledge;
+use App\Models\KnowledgeSuggestion;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -47,8 +51,18 @@ class AuthController extends Controller
 
     public function dashboard(Request $request): View
     {
+        $logPath = storage_path('logs/api.log');
+        $logLines = File::exists($logPath) ? File::lines($logPath)->toArray() : [];
+        $recentLogs = array_reverse(array_slice($logLines, -5));
+
         return view('dashboard', [
             'user' => $request->user(),
+            'stats' => [
+                'knowledge' => Knowledge::count(),
+                'suggestions' => KnowledgeSuggestion::count(),
+                'users' => User::count(),
+            ],
+            'recentLogs' => $recentLogs,
         ]);
     }
 }

@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\KnowledgeController;
+use App\Http\Controllers\KnowledgeSuggestionController;
+use App\Http\Controllers\LogController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -21,5 +24,10 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/logs', [LogController::class, 'index'])->name('logs.index');
+    Route::resource('knowledge', KnowledgeController::class)->except(['show']);
+    Route::get('/knowledge-suggestions', [KnowledgeSuggestionController::class, 'index'])->name('knowledge.suggestions.index');
+    Route::post('/knowledge-suggestions/{suggestion}/approve', [KnowledgeSuggestionController::class, 'approve'])->name('knowledge-suggestions.approve');
+    Route::delete('/knowledge-suggestions/{suggestion}', [KnowledgeSuggestionController::class, 'destroy'])->name('knowledge-suggestions.destroy');
     Route::resource('users', UserController::class)->except(['show']);
 });

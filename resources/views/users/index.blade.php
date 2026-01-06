@@ -67,7 +67,8 @@
                                             Edit
                                         </a>
                                         <form method="POST" action="{{ route('users.destroy', $user) }}"
-                                            onsubmit="return confirm('Hapus user ini?');">
+                                            data-confirm
+                                            data-confirm-message="Hapus user ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
