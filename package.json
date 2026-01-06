@@ -16,6 +16,7 @@
     },
     "dependencies": {
         "@fortawesome/fontawesome-free": "^7.1.0",
+        "@toast-ui/chart": "^4.6.1",
         "@toast-ui/editor": "^3.2.2"
     }
 }

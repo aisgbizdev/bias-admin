@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 toolbarItems: [
                     ["heading", "bold", "italic", "strike"],
                     ["quote", "ul", "ol", "task"],
-                    ["table", "link", "image"],
+                    ["table", "link"],
                     ["code", "codeblock"],
                 ],
             });

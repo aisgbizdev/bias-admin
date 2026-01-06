@@ -55,8 +55,8 @@
             </div>
         </div>
 
-        <div class="grid gap-6 xl:grid-cols-3">
-            <div class="xl:col-span-2 space-y-4">
+        <div class="grid gap-6 xl:grid-cols-2">
+            <div class="space-y-4">
                 <div class="rounded-2xl border border-slate-800/60 bg-gray-950/85 p-6 shadow-xl">
                     <div class="flex items-center justify-between gap-3">
                         <div>
@@ -143,6 +143,20 @@
             </div>
 
             <div class="space-y-4">
+                <div class="rounded-2xl border border-slate-800/60 bg-gray-950/85 p-6 shadow-xl">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Knowledge Status</h3>
+                            <p class="text-sm text-slate-300/80">Perbandingan Published vs Draft.</p>
+                        </div>
+                        <span class="text-xs text-slate-400/70">Toast UI Chart</span>
+                    </div>
+                    <div class="mt-4 rounded-xl border border-slate-800/60 bg-gray-100/70 p-3">
+                        <div id="knowledge-chart" data-published="{{ $stats['published'] ?? 0 }}"
+                            data-draft="{{ $stats['draft'] ?? 0 }}" class="w-full min-h-65 rounded"></div>
+                    </div>
+                </div>
+
                 <div class="rounded-2xl border border-slate-800/60 bg-gray-950/85 p-6 shadow-xl">
                     <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-300/80">Status Sistem</h3>
                     <p class="mt-2 text-sm text-slate-200/85">Semua layanan berjalan normal.</p>

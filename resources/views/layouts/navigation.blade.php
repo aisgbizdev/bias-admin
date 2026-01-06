@@ -2,14 +2,23 @@
     use Illuminate\Support\Str;
 
     $navSections = [
-        ['label' => 'Dashboard', 'icon' => 'fa-regular fa-house', 'route' => 'dashboard', 'active' => 'dashboard'],
+        [
+            'label' => 'Dashboard',
+            'icon' => 'fa-regular fa-house',
+            'route' => 'dashboard',
+            'active' => 'dashboard',
+        ],
         [
             'label' => 'Knowledge',
             'icon' => 'fa-solid fa-book',
             'route' => 'knowledge.index',
             'active' => 'knowledge.*',
             'children' => [
-                ['label' => 'Knowledge List', 'route' => 'knowledge.index', 'active' => 'knowledge.index'],
+                [
+                    'label' => 'Knowledge List',
+                    'route' => 'knowledge.index',
+                    'active' => 'knowledge.index',
+                ],
                 [
                     'label' => 'Suggestions',
                     'route' => 'knowledge.suggestions.index',
@@ -23,7 +32,12 @@
             'route' => 'logs.index',
             'active' => 'logs.*',
         ],
-        ['label' => 'User', 'icon' => 'fa-regular fa-user', 'route' => 'users.index', 'active' => 'users.*'],
+        [
+            'label' => 'User',
+            'icon' => 'fa-regular fa-user',
+            'route' => 'users.index',
+            'active' => 'users.*',
+        ],
     ];
 @endphp
 
@@ -51,9 +65,15 @@
                             $isActive = $itemPattern ? request()->routeIs($itemPattern) : false;
                             $hasChildren = !empty($item['children']);
                             $childActive = $hasChildren
-                                ? collect($item['children'])->contains(
-                                    fn($c) => request()->routeIs($c['active'] ?? $c['route']),
-                                )
+                                ? collect($item['children'])->contains(function ($c) {
+                                    $pattern = $c['active'] ?? $c['route'];
+                                    $matchesRoute = request()->routeIs($pattern);
+                                    if (!empty($c['query']['key'])) {
+                                        return $matchesRoute &&
+                                            request()->query($c['query']['key']) == ($c['query']['value'] ?? null);
+                                    }
+                                    return $matchesRoute;
+                                })
                                 : false;
                             $isOpen = $isActive || $childActive;
                             $collapseId = $hasChildren ? 'collapse-' . Str::slug($item['label']) : null;
@@ -93,7 +113,13 @@
                                             $childPattern = $child['active'] ?? $child['route'];
                                             $childActive = request()->routeIs($childPattern);
                                         @endphp
-                                        <a href="{{ route($child['route']) }}"
+                                        @php
+                                            $query = $child['query'] ?? null;
+                                            $url = $query
+                                                ? route($child['route'], [$query['key'] => $query['value']])
+                                                : route($child['route']);
+                                        @endphp
+                                        <a href="{{ $url }}"
                                             class="block rounded-lg px-3 py-2 text-[13px] font-medium transition hover:bg-slate-800/70 hover:text-white {{ $childActive ? 'bg-slate-800 text-white border border-slate-700 active' : 'text-slate-300/80 border border-transparent' }}">
                                             {{ $child['label'] }}
                                         </a>
@@ -120,7 +146,7 @@
         }
     @endphp
 
-    <header class="sticky top-0 z-10 border-b border-slate-800/60 bg-gray-950/70 backdrop-blur">
+    <header class="sticky top-0 z-10 border-b border-slate-800/60 bg-[#101216] backdrop-blur">
         <div class="flex items-center justify-between px-4 py-3">
             <div>
                 <div class="hidden md:block">

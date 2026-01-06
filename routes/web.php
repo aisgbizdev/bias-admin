@@ -25,7 +25,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/logs', [LogController::class, 'index'])->name('logs.index');
-    Route::resource('knowledge', KnowledgeController::class)->except(['show']);
+    Route::resource('knowledge', KnowledgeController::class);
+    Route::post('/knowledge/{knowledge}/toggle-status', [KnowledgeController::class, 'toggleStatus'])->name('knowledge.toggle-status');
+    Route::get('/knowledge-stats', [KnowledgeController::class, 'stats'])->name('knowledge.stats');
     Route::get('/knowledge-suggestions', [KnowledgeSuggestionController::class, 'index'])->name('knowledge.suggestions.index');
     Route::post('/knowledge-suggestions/{suggestion}/approve', [KnowledgeSuggestionController::class, 'approve'])->name('knowledge-suggestions.approve');
     Route::delete('/knowledge-suggestions/{suggestion}', [KnowledgeSuggestionController::class, 'destroy'])->name('knowledge-suggestions.destroy');

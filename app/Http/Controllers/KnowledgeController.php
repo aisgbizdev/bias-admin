@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Knowledge;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -12,9 +13,18 @@ class KnowledgeController extends Controller
 {
     private array $sources = ['Manual', 'AI Generated', 'Import'];
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $knowledgeItems = Knowledge::orderByDesc('created_at')->paginate(10);
+        $status = $request->query('status');
+
+        $query = Knowledge::query();
+        if ($status === 'draft') {
+            $query->where('is_published', false);
+        } elseif ($status === 'published') {
+            $query->where('is_published', true);
+        }
+
+        $knowledgeItems = $query->orderByDesc('created_at')->paginate(10)->withQueryString();
 
         $stats = [
             'total' => Knowledge::count(),
@@ -25,6 +35,7 @@ class KnowledgeController extends Controller
         return view('knowledge.index', [
             'knowledgeItems' => $knowledgeItems,
             'stats' => $stats,
+            'status' => $status,
         ]);
     }
 
@@ -62,6 +73,13 @@ class KnowledgeController extends Controller
         ]);
     }
 
+    public function show(Knowledge $knowledge): View
+    {
+        return view('knowledge.show', [
+            'knowledge' => $knowledge,
+        ]);
+    }
+
     public function update(Request $request, Knowledge $knowledge): RedirectResponse
     {
         $validated = $request->validate([
@@ -79,6 +97,25 @@ class KnowledgeController extends Controller
         ]);
 
         return redirect()->route('knowledge.edit', $knowledge)->with('status', 'Knowledge berhasil diperbarui.');
+    }
+
+    public function toggleStatus(Knowledge $knowledge): RedirectResponse
+    {
+        $knowledge->is_published = !$knowledge->is_published;
+        $knowledge->save();
+
+        $message = $knowledge->is_published ? 'Knowledge dipublikasikan.' : 'Knowledge diset ke draft.';
+
+        return redirect()->route('knowledge.index')->with('status', $message);
+    }
+
+    public function stats(): JsonResponse
+    {
+        return response()->json([
+            'total' => Knowledge::count(),
+            'published' => Knowledge::where('is_published', true)->count(),
+            'draft' => Knowledge::where('is_published', false)->count(),
+        ]);
     }
 
     public function destroy(Knowledge $knowledge): RedirectResponse
