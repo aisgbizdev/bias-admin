@@ -42,12 +42,12 @@
 @endphp
 
 @section('sidebar')
-    <div class="relative md:w-60">
+    <div class="relative md:w-64">
         <div id="mobile-overlay"
             class="fixed inset-0 z-30 bg-black/60 opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"
             aria-hidden="true"></div>
         <aside id="sidebar"
-            class="fixed inset-y-0 left-0 z-40 flex w-60 h-full -translate-x-full flex-col border-r border-slate-800/70 bg-[#0e0f12] transition-transform duration-200 md:sticky md:top-0 md:h-screen md:translate-x-0 md:border-r md:border-slate-800/70">
+            class="fixed inset-y-0 left-0 z-40 flex h-full w-[80vw] max-w-[16rem] -translate-x-full flex-col border-r border-slate-800/70 bg-[#0e0f12] transition-transform duration-200 sm:w-64 md:sticky md:top-0 md:h-screen md:translate-x-0 md:border-r md:border-slate-800/70">
             <div class="flex items-center gap-3 px-4 border-b border-slate-800/70 min-h-17 bg-[#101216]">
                 <span
                     class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-white text-sm font-semibold">BP</span>
@@ -57,7 +57,7 @@
                 </div>
             </div>
 
-            <div class="mt-3">
+            <div class="mt-3 overflow-y-auto">
                 <nav class="space-y-1 px-3 pb-4">
                     @foreach ($navSections as $item)
                         @php

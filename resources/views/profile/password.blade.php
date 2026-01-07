@@ -19,7 +19,7 @@
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="space-y-4">
             <div
-                class="rounded-2xl border border-violet-800/60 bg-gradient-to-br from-violet-900/80 to-rose-900/70 p-6 shadow-xl">
+                class="rounded-2xl border border-violet-800/60 bg-gradient-to-br from-violet-900/80 to-rose-900/70 p-4 sm:p-6 shadow-xl">
                 <div class="flex items-center gap-4">
                     <span
                         class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-linear-to-br from-violet-500 to-rose-400 text-lg font-semibold text-white">
@@ -43,7 +43,7 @@
                 </div>
             </div>
 
-            <div class="rounded-2xl border border-violet-800/60 bg-violet-950/80 p-5 shadow-xl">
+            <div class="rounded-2xl border border-violet-800/60 bg-violet-950/80 p-4 sm:p-5 shadow-xl">
                 <h3 class="text-sm font-semibold uppercase tracking-wide text-rose-200/80">Navigasi</h3>
                 <div class="mt-3 space-y-2">
                     <a href="{{ route('profile.show') }}"
@@ -68,7 +68,7 @@
             @endif
 
             <form id="password-form" method="POST" action="{{ route('profile.password') }}"
-                class="rounded-2xl border border-violet-800/60 bg-violet-950/80 p-6 shadow-xl space-y-6">
+                class="rounded-2xl border border-violet-800/60 bg-violet-950/80 p-4 sm:p-6 shadow-xl space-y-6">
                 @csrf
                 @method('PUT')
                 <div class="flex items-start justify-between gap-3">
@@ -110,7 +110,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <p class="text-xs text-rose-200/70">Minimal 8 karakter, kombinasikan huruf, angka, dan simbol.</p>
                     <button type="button" data-modal-trigger data-modal-target="modal-password" data-form="password-form"
-                        class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-amber-500 via-fuchsia-500 to-rose-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-500/25 transition hover:shadow-fuchsia-500/30 focus:outline-none focus:ring-2 focus:ring-rose-300/60">
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-amber-500 via-fuchsia-500 to-rose-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-500/25 transition hover:shadow-fuchsia-500/30 focus:outline-none focus:ring-2 focus:ring-rose-300/60 sm:w-auto">
                         Update Password
                     </button>
                 </div>

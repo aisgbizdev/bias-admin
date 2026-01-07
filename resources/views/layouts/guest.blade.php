@@ -19,11 +19,11 @@
     @stack('head')
 </head>
 
-<body class="min-h-screen bg-black text-rose-50 @yield('body_class')">
+<body class="min-h-screen bg-black text-rose-50 overflow-x-hidden @yield('body_class')">
     <div
         class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(124,58,237,0.12),transparent_35%),radial-gradient(circle_at_80%_10%,rgba(244,114,182,0.12),transparent_30%)]">
     </div>
-    <div class="relative min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="relative min-h-screen flex min-w-0 items-center justify-center px-4 py-10">
         @yield('content')
     </div>
     @stack('scripts')

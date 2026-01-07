@@ -7,7 +7,7 @@
     <x-page-header title="Create User" subtitle="Masukkan data user baru" :back-route="route('users.index')"
         back-label="Kembali" theme="carbon" />
 
-    <div class="mt-6 rounded-2xl border border-slate-800/60 bg-gray-950/80 p-6 shadow-xl space-y-6">
+    <div class="mt-6 rounded-2xl border border-slate-800/60 bg-gray-950/80 p-4 sm:p-6 shadow-xl space-y-6">
         @if ($errors->any())
             <div class="rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-3 text-sm text-rose-100">
                 <ul class="list-disc list-inside space-y-1">
@@ -60,7 +60,7 @@
             </div>
             <div class="flex justify-end">
                 <button type="submit"
-                    class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40">
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40 sm:w-auto">
                     Simpan User
                 </button>
             </div>

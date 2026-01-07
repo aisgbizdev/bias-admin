@@ -4,8 +4,8 @@
 
 @section('content')
     <div class="w-full max-w-md">
-        <div class="bg-violet-950/70 border border-violet-800/60 rounded-2xl shadow-2xl p-8 backdrop-blur">
-            <div class="flex items-center justify-between mb-6">
+        <div class="bg-violet-950/70 border border-violet-800/60 rounded-2xl shadow-2xl p-6 sm:p-8 backdrop-blur">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
                 <div>
                     <p class="text-sm text-rose-200/80">Selamat datang</p>
                     <h1 class="text-2xl font-semibold text-rose-50">Masuk ke Panel</h1>

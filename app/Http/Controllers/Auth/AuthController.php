@@ -9,7 +9,6 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -52,9 +51,7 @@ class AuthController extends Controller
 
     public function dashboard(Request $request): View
     {
-        $logPath = storage_path('logs/api.log');
-        $logLines = File::exists($logPath) ? File::lines($logPath)->toArray() : [];
-        $recentLogs = array_reverse(array_slice($logLines, -5));
+        $recentKnowledge = Knowledge::orderByDesc('created_at')->limit(5)->get();
 
         $start = Carbon::now()->subDays(6)->startOfDay();
         $dates = collect(range(0, 6))->map(fn($i) => $start->copy()->addDays($i));
@@ -86,7 +83,7 @@ class AuthController extends Controller
                 'published' => Knowledge::where('is_published', true)->count(),
                 'draft' => Knowledge::where('is_published', false)->count(),
             ],
-            'recentLogs' => $recentLogs,
+            'recentKnowledge' => $recentKnowledge,
             'knowledgeTrend' => [
                 'categories' => $categories,
                 'series' => [

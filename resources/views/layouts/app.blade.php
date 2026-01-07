@@ -20,24 +20,23 @@
     @stack('head')
 </head>
 
-<body class="min-h-screen bg-[#0f1114] text-rose-50 @yield('body_class')">
+<body class="min-h-screen bg-[#0f1114] text-rose-50 overflow-x-hidden @yield('body_class')">
     <div
         class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(148,163,184,0.12),transparent_40%),radial-gradient(circle_at_85%_15%,rgba(148,163,184,0.08),transparent_35%)] opacity-60">
     </div>
     @include('layouts.navigation')
-    <div class="relative min-h-screen flex">
+    <div class="relative min-h-screen flex min-w-0">
         @yield('sidebar')
-        <div class="flex flex-1 flex-col">
+        <div class="flex min-w-0 flex-1 flex-col">
             @yield('topbar')
-            <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
+            <main class="min-w-0 flex-1 w-full px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
                 @yield('content')
             </main>
         </div>
     </div>
     <div id="confirm-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
         <div id="confirm-overlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-        <div
-            class="relative z-10 w-full max-w-md rounded-2xl border border-slate-800/70 bg-gray-950/95 p-6 shadow-2xl">
+        <div class="relative z-10 w-full max-w-md rounded-2xl border border-slate-800/70 bg-gray-950/95 p-6 shadow-2xl">
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <p class="text-lg font-semibold text-white">Konfirmasi</p>

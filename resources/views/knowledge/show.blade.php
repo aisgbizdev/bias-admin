@@ -16,7 +16,7 @@
         <x-page-header title="{{ $knowledge->title }}" subtitle="Detail knowledge yang tersimpan" theme="carbon"
             :back-route="route('knowledge.index')" back-label="Kembali ke list" />
 
-        <div class="rounded-2xl border border-slate-800/60 bg-gray-950/85 p-6 shadow-xl space-y-5">
+        <div class="rounded-2xl border border-slate-800/60 bg-gray-950/85 p-4 sm:p-6 shadow-xl space-y-5">
             <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <div class="space-y-1">
                     <p class="text-sm text-slate-300/80">Sumber: <span class="font-semibold text-white">{{ $knowledge->source }}</span></p>
@@ -38,17 +38,17 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <form method="POST" action="{{ route('knowledge.toggle-status', $knowledge) }}">
                     @csrf
                     <button type="submit"
-                        class="inline-flex items-center gap-2 rounded-lg border border-slate-700/70 bg-gray-900/70 px-4 py-2 text-xs font-semibold text-white transition hover:border-emerald-400/70 hover:text-white">
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700/70 bg-gray-900/70 px-4 py-2 text-xs font-semibold text-white transition hover:border-emerald-400/70 hover:text-white sm:w-auto">
                         <i class="fa-solid fa-rotate text-[11px]"></i>
                         {{ $knowledge->is_published ? 'Jadikan Draft' : 'Publish' }}
                     </button>
                 </form>
                 <a href="{{ route('knowledge.edit', $knowledge) }}"
-                    class="inline-flex items-center gap-2 rounded-lg border border-slate-700/70 bg-gray-900/70 px-4 py-2 text-xs font-semibold text-white transition hover:border-emerald-400/70 hover:text-white">
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700/70 bg-gray-900/70 px-4 py-2 text-xs font-semibold text-white transition hover:border-emerald-400/70 hover:text-white sm:w-auto">
                     <i class="fa-solid fa-pen text-[11px]"></i>
                     Edit
                 </a>
@@ -58,14 +58,14 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit"
-                        class="inline-flex items-center gap-2 rounded-lg border border-rose-500/60 bg-rose-500/15 px-4 py-2 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/25">
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-rose-500/60 bg-rose-500/15 px-4 py-2 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/25 sm:w-auto">
                         <i class="fa-solid fa-trash text-[11px]"></i>
                         Hapus
                     </button>
                 </form>
             </div>
 
-            <div class="rounded-2xl border border-slate-800/60 bg-gray-900/80 p-5">
+            <div class="rounded-2xl border border-slate-800/60 bg-gray-900/80 p-4 sm:p-5">
                 <h3 class="text-lg font-semibold text-white mb-3">Konten</h3>
                 @if (trim($knowledge->knowledge) === '')
                     <p class="text-sm text-slate-300/80">Belum ada konten.</p>

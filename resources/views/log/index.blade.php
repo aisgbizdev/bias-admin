@@ -47,7 +47,8 @@
                                         : 'text-slate-100/90'));
                         @endphp
                         @continue($clean === '')
-                        <pre class="{{ $lineClass }} text-[12px] sm:text-[13px] leading-5 sm:leading-6 whitespace-pre-wrap break-words">{{ $clean }}</pre>
+                        <pre
+                            class="{{ $lineClass }} text-[11px] sm:text-[13px] leading-5 sm:leading-6 whitespace-pre-wrap break-all sm:break-words max-w-full">{{ $clean }}</pre>
                     @empty
                         <p class="text-slate-300/75">Belum ada log.</p>
                     @endforelse

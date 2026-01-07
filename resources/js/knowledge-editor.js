@@ -36,9 +36,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let editor;
         try {
+            const isSmallScreen = window.matchMedia("(max-width: 639px)").matches;
             editor = new Editor({
                 el: container,
-                height: "420px",
+                height: isSmallScreen ? "300px" : "420px",
                 initialValue: textarea.value || "",
                 initialEditType: "wysiwyg",
                 previewStyle: "vertical",

@@ -18,7 +18,7 @@
     @endif
 
     <div class="mt-6 space-y-4">
-        <div class="rounded-2xl border border-slate-800/60 bg-gray-950/80 p-5 shadow-xl">
+        <div class="rounded-2xl border border-slate-800/60 bg-gray-950/80 p-4 sm:p-5 shadow-xl">
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div class="rounded-xl border border-slate-800/60 bg-gray-900/70 p-4">
                     <p class="text-xs uppercase tracking-wide text-slate-300/70">Total Suggestion</p>
@@ -27,8 +27,53 @@
             </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-800/60 bg-gray-950/80 p-6 shadow-xl">
-            <div class="overflow-x-auto">
+        <div class="rounded-2xl border border-slate-800/60 bg-gray-950/80 p-4 sm:p-6 shadow-xl">
+            <div class="space-y-3 sm:hidden">
+                @forelse ($suggestions as $item)
+                    <div class="rounded-xl border border-slate-800/60 bg-gray-900/70 p-4">
+                        <div class="space-y-2">
+                            <div>
+                                <p class="text-sm font-semibold text-white">{{ $item->title }}</p>
+                                <p class="text-xs text-slate-300/70 whitespace-pre-line">
+                                    {{ Str::limit($item->knowledge, 120) }}
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400/80">
+                                <span>{{ $item->source }}</span>
+                                <span class="text-slate-500/70">•</span>
+                                <span>{{ optional($item->created_at)->format('d M Y H:i') ?? '-' }}</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <button type="button" data-approve-trigger
+                                data-action="{{ route('knowledge-suggestions.approve', $item) }}"
+                                data-title="{{ e($item->title) }}" data-knowledge="{{ e($item->knowledge) }}"
+                                data-source="{{ e($item->source) }}"
+                                class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-500/15 px-2 py-1.5 text-[11px] font-semibold text-emerald-50 transition hover:bg-emerald-500/25">
+                                <i class="fa-solid fa-check text-[11px]"></i>
+                                Approve & Publish
+                            </button>
+                            <form method="POST" action="{{ route('knowledge-suggestions.destroy', $item) }}" data-confirm
+                                data-confirm-message="Hapus suggestion ini?">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                    class="inline-flex items-center gap-2 rounded-lg border border-rose-500/60 bg-rose-500/15 px-2 py-1.5 text-[11px] font-semibold text-rose-100 transition hover:bg-rose-500/25">
+                                    <i class="fa-solid fa-trash text-[11px]"></i>
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @empty
+                    <div
+                        class="rounded-xl border border-slate-800/60 bg-gray-900/70 px-4 py-6 text-center text-sm text-slate-300/70">
+                        Belum ada suggestion.
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="hidden overflow-x-auto sm:block">
                 <table class="min-w-full divide-y divide-slate-800/60 text-sm text-slate-100">
                     <thead class="bg-gray-900/70 text-xs uppercase tracking-wide text-slate-300/80">
                         <tr>
@@ -50,14 +95,14 @@
                                     {{ optional($item->created_at)->format('d M Y H:i') ?? '-' }}
                                 </td>
                                 <td class="px-4 py-3 text-right">
-                                    <div class="flex items-center justify-end gap-2">
+                                    <div class="flex flex-wrap items-center justify-end gap-2">
                                         <button type="button"
                                             data-approve-trigger
                                             data-action="{{ route('knowledge-suggestions.approve', $item) }}"
                                             data-title="{{ e($item->title) }}"
                                             data-knowledge="{{ e($item->knowledge) }}"
                                             data-source="{{ e($item->source) }}"
-                                            class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-50 transition hover:bg-emerald-500/25">
+                                            class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-500/15 px-2 py-1.5 text-[11px] font-semibold text-emerald-50 transition hover:bg-emerald-500/25 sm:px-3 sm:py-2 sm:text-xs">
                                             <i class="fa-solid fa-check text-[11px]"></i>
                                             Approve & Publish
                                         </button>
@@ -67,7 +112,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
-                                                class="inline-flex items-center gap-2 rounded-lg border border-rose-500/60 bg-rose-500/15 px-3 py-2 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/25">
+                                                class="inline-flex items-center gap-2 rounded-lg border border-rose-500/60 bg-rose-500/15 px-2 py-1.5 text-[11px] font-semibold text-rose-100 transition hover:bg-rose-500/25 sm:px-3 sm:py-2 sm:text-xs">
                                                 <i class="fa-solid fa-trash text-[11px]"></i>
                                                 Hapus
                                             </button>
@@ -126,14 +171,14 @@
                 </div>
 
                 <div class="space-y-2">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                         <label for="approve-knowledge" class="text-sm text-slate-200/90">Konten (Markdown)</label>
                         <span class="text-[12px] text-slate-400/80">Editor WYSIWYG · tersimpan sebagai Markdown</span>
                     </div>
 
-                    <div class="rounded-lg border border-slate-800/70 bg-gray-900/70">
+                    <div class="rounded-lg border border-slate-800/70 bg-gray-900/70 overflow-x-auto">
                         <div id="approve-editor" data-tui-editor data-editor-target="knowledge"
-                            class="min-h-[260px]"></div>
+                            class="min-h-[220px] sm:min-h-[260px]"></div>
                     </div>
 
                     <textarea id="approve-knowledge" name="knowledge"
@@ -142,7 +187,7 @@
                     <p class="text-[12px] text-slate-400/80">Jika editor gagal dimuat, textarea ini akan dipakai.</p>
                 </div>
 
-                <div class="flex items-center justify-between rounded-xl border border-slate-800/60 bg-gray-900/70 px-4 py-3">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-slate-800/60 bg-gray-900/70 px-4 py-3">
                     <div>
                         <p class="text-sm font-semibold text-white">Publish sekarang</p>
                         <p class="text-xs text-slate-300/70">Kalau dimatikan, akan tersimpan sebagai draft.</p>
@@ -156,13 +201,13 @@
                     </label>
                 </div>
 
-                <div class="flex items-center justify-end gap-2">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
                     <button type="button" data-close-approve
-                        class="inline-flex items-center gap-2 rounded-lg border border-slate-700/70 bg-gray-900/70 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-slate-500/80">
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700/70 bg-gray-900/70 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-slate-500/80 sm:w-auto">
                         Batal
                     </button>
                     <button type="submit"
-                        class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40">
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40 sm:w-auto">
                         Publikasikan
                     </button>
                 </div>

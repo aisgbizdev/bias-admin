@@ -7,7 +7,7 @@
     <x-page-header title="Create Knowledge" subtitle="Masukkan pengetahuan baru untuk chatbot"
         :back-route="route('knowledge.index')" back-label="Kembali" theme="carbon" />
 
-    <div class="mt-6 rounded-2xl border border-slate-800/60 bg-gray-950/80 p-6 shadow-xl space-y-6">
+    <div class="mt-6 rounded-2xl border border-slate-800/60 bg-gray-950/80 p-4 sm:p-6 shadow-xl space-y-6">
         @if ($errors->any())
             <div class="rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-3 text-sm text-rose-100">
                 <ul class="list-disc list-inside space-y-1">
@@ -40,13 +40,14 @@
             </div>
 
             <div class="space-y-2">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label for="knowledge" class="text-sm text-rose-100/90">Konten Knowledge (Markdown)</label>
                     <span class="text-[12px] text-slate-400/80">Editor WYSIWYG · tersimpan sebagai Markdown</span>
                 </div>
 
-                <div class="rounded-lg border border-slate-800/70 bg-gray-900/70">
-                    <div id="knowledge-editor" data-tui-editor data-editor-target="knowledge" class="min-h-[280px]"></div>
+                <div class="rounded-lg border border-slate-800/70 bg-gray-900/70 overflow-x-auto">
+                    <div id="knowledge-editor" data-tui-editor data-editor-target="knowledge"
+                        class="min-h-[220px] sm:min-h-[280px]"></div>
                 </div>
 
                 <textarea id="knowledge" name="knowledge"
@@ -58,7 +59,7 @@
                 </p>
             </div>
 
-            <div class="flex items-center justify-between rounded-xl border border-slate-800/60 bg-gray-900/70 px-4 py-3">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-slate-800/60 bg-gray-900/70 px-4 py-3">
                 <div>
                     <p class="text-sm font-semibold text-white">Publish sekarang</p>
                     <p class="text-xs text-slate-300/70">Kalau dimatikan, knowledge akan disimpan sebagai draft.</p>
@@ -76,7 +77,7 @@
 
             <div class="flex justify-end">
                 <button type="submit"
-                    class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40">
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40 sm:w-auto">
                     Simpan Knowledge
                 </button>
             </div>

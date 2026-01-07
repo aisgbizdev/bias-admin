@@ -6,7 +6,7 @@
 @section('content')
     <x-page-header title="Edit User" subtitle="Perbarui data user" :back-route="route('users.index')" back-label="Kembali" theme="carbon" />
 
-    <div class="mt-6 rounded-2xl border border-slate-800/60 bg-gray-950/80 p-6 shadow-xl space-y-6">
+    <div class="mt-6 rounded-2xl border border-slate-800/60 bg-gray-950/80 p-4 sm:p-6 shadow-xl space-y-6">
         @if (session('status'))
             <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-sm text-emerald-100">
                 {{ session('status') }}
@@ -67,7 +67,7 @@
             </div>
             <div class="flex justify-end">
                 <button type="submit"
-                    class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40">
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40 sm:w-auto">
                     Update User
                 </button>
             </div>

@@ -1,4 +1,4 @@
-import { PieChart, AreaChart } from "@toast-ui/chart";
+import Chart from "@toast-ui/chart";
 import "@toast-ui/chart/dist/toastui-chart.css";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -15,39 +15,44 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    const width = el.clientWidth || 380;
-    const height = 280;
+    const width = el.clientWidth || 420;
+    const height = 300;
 
-    const chart = new PieChart({
-        el,
-        data: {
-            categories: ["Status"],
-            series: [
-                { name: "Published", data: published },
-                { name: "Draft", data: draft },
-            ],
+    const data = {
+        categories: ["Status"],
+        series: [
+            { name: "Published", data: [published] },
+            { name: "Draft", data: [draft] },
+        ],
+    };
+
+    const options = {
+        chart: { width, height },
+        legend: { align: "bottom" },
+        exportMenu: { visible: false },
+        tooltip: { formatter: (value) => `${value} data` },
+        series: {
+            stack: true,
+            dataLabels: { visible: true },
         },
-        options: {
-            chart: { width, height },
-            legend: { align: "bottom" },
-            exportMenu: { visible: false },
-            tooltip: { formatter: (value) => `${value} data` },
-            theme: {
-                series: {
-                    colors: ["#34d399", "#6366f1"],
-                },
-                chart: {
-                    backgroundColor: "#000000",
-                },
+        theme: {
+            series: {
+                colors: ["#34d399", "#6366f1"],
+            },
+            chart: {
+                backgroundColor: "#000000",
             },
         },
-    });
+        xAxis: { label: { color: "#cbd5e1" }, tick: { color: "#475569" } },
+        yAxis: { label: { color: "#cbd5e1" }, tick: { color: "#475569" } },
+    };
 
-    // Resize handler for responsiveness
+    const chart = Chart.barChart({ el, data, options });
+
     const resizeObserver = new ResizeObserver(() => {
         chart?.setOptions({ chart: { width: el.clientWidth || width, height } });
     });
     resizeObserver.observe(el);
 });
 
-// area chart handler removed in favor of pie only
+// area chart handler removed in favor of bar
