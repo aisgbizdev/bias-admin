@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\ApiKeyController;
 use App\Http\Controllers\KnowledgeController;
 use App\Http\Controllers\KnowledgeSuggestionController;
 use App\Http\Controllers\LogController;
@@ -32,4 +33,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/knowledge-suggestions/{suggestion}/approve', [KnowledgeSuggestionController::class, 'approve'])->name('knowledge-suggestions.approve');
     Route::delete('/knowledge-suggestions/{suggestion}', [KnowledgeSuggestionController::class, 'destroy'])->name('knowledge-suggestions.destroy');
     Route::resource('users', UserController::class)->except(['show']);
+    Route::resource('api', ApiKeyController::class)->except(['show', 'edit', 'update']);
 });

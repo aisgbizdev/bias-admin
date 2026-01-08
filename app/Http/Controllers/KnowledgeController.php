@@ -56,9 +56,9 @@ class KnowledgeController extends Controller
         ]);
 
         Knowledge::create([
-            'title' => $validated['title'],
-            'knowledge' => $validated['knowledge'],
-            'source' => $validated['source'],
+            'title' => html_entity_decode($validated['title'], ENT_QUOTES | ENT_HTML5),
+            'knowledge' => html_entity_decode($validated['knowledge'], ENT_QUOTES | ENT_HTML5),
+            'source' => html_entity_decode($validated['source'], ENT_QUOTES | ENT_HTML5),
             'is_published' => $request->boolean('is_published'),
         ]);
 
@@ -90,9 +90,9 @@ class KnowledgeController extends Controller
         ]);
 
         $knowledge->update([
-            'title' => $validated['title'],
-            'knowledge' => $validated['knowledge'],
-            'source' => $validated['source'],
+            'title' => html_entity_decode($validated['title'], ENT_QUOTES | ENT_HTML5),
+            'knowledge' => html_entity_decode($validated['knowledge'], ENT_QUOTES | ENT_HTML5),
+            'source' => html_entity_decode($validated['source'], ENT_QUOTES | ENT_HTML5),
             'is_published' => $request->boolean('is_published'),
         ]);
 

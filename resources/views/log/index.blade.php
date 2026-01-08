@@ -65,6 +65,35 @@
     </div>
 @endsection
 
+@push('head')
+    <style>
+        #log-output {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(56, 189, 248, 0.65) rgba(15, 23, 42, 0.6);
+        }
+
+        #log-output::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        #log-output::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 999px;
+        }
+
+        #log-output::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.7), rgba(16, 185, 129, 0.7));
+            border-radius: 999px;
+            border: 2px solid rgba(15, 23, 42, 0.6);
+        }
+
+        #log-output::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.9), rgba(16, 185, 129, 0.9));
+        }
+    </style>
+@endpush
+
 @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', () => {

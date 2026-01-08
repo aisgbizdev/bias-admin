@@ -1,5 +1,8 @@
 @php
     use Illuminate\Support\Str;
+    use App\Models\KnowledgeSuggestion;
+
+    $suggestionCount = KnowledgeSuggestion::count();
 
     $navSections = [
         [
@@ -23,6 +26,7 @@
                     'label' => 'Suggestions',
                     'route' => 'knowledge.suggestions.index',
                     'active' => 'knowledge.suggestions.*',
+                    'badge' => $suggestionCount,
                 ],
             ],
         ],
@@ -31,6 +35,12 @@
             'icon' => 'fa-solid fa-terminal text-white',
             'route' => 'logs.index',
             'active' => 'logs.*',
+        ],
+        [
+            'label' => 'API Key',
+            'icon' => 'fa-solid fa-key',
+            'route' => 'api.index',
+            'active' => 'api.*',
         ],
         [
             'label' => 'User',
@@ -121,7 +131,15 @@
                                         @endphp
                                         <a href="{{ $url }}"
                                             class="block rounded-lg px-3 py-2 text-[13px] font-medium transition hover:bg-slate-800/70 hover:text-white {{ $childActive ? 'bg-slate-800 text-white border border-slate-700 active' : 'text-slate-300/80 border border-transparent' }}">
-                                            {{ $child['label'] }}
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span>{{ $child['label'] }}</span>
+                                                @if (!empty($child['badge']))
+                                                    <span
+                                                        class="inline-flex h-5 w-5 max-w-5 max-h-5 items-center justify-center rounded-full border border-red-500  text-[10px] font-semibold text-red-100 {{ $childActive ? 'bg-red-500' : '' }}">
+                                                        {{ $child['badge'] }}
+                                                    </span>
+                                                @endif
+                                            </div>
                                         </a>
                                     @endforeach
                                 </div>

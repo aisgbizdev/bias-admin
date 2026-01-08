@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@yield('title') - BiAS 23</title>
+    <title>@yield('title') - BiAS²³ Pro</title>
 
     <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
@@ -53,7 +53,7 @@
                     Batal
                 </button>
                 <button type="button" data-confirm-accept
-                    class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-rose-500 via-amber-500 to-rose-600 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-rose-500/25 transition hover:shadow-amber-500/40">
+                    class="inline-flex items-center gap-2 rounded-lg bg-linear-to-r from-rose-500 via-amber-500 to-rose-600 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-rose-500/25 transition hover:shadow-amber-500/40">
                     Ya, hapus
                 </button>
             </div>

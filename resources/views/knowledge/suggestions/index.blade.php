@@ -88,7 +88,8 @@
                             <tr class="hover:bg-emerald-500/5 transition">
                                 <td class="px-4 py-3">
                                     <div class="font-semibold text-white">{{ $item->title }}</div>
-                                    <p class="text-xs text-slate-300/70 whitespace-pre-line">{{ Str::limit($item->knowledge, 120) }}</p>
+                                    <p class="text-xs text-slate-300/70 whitespace-pre-line">
+                                        {{ Str::limit($item->knowledge, 120) }}</p>
                                 </td>
                                 <td class="px-4 py-3 text-slate-200/80">{{ $item->source }}</td>
                                 <td class="px-4 py-3 text-slate-200/80">
@@ -96,19 +97,16 @@
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <div class="flex flex-wrap items-center justify-end gap-2">
-                                        <button type="button"
-                                            data-approve-trigger
+                                        <button type="button" data-approve-trigger
                                             data-action="{{ route('knowledge-suggestions.approve', $item) }}"
-                                            data-title="{{ e($item->title) }}"
-                                            data-knowledge="{{ e($item->knowledge) }}"
+                                            data-title="{{ e($item->title) }}" data-knowledge="{{ e($item->knowledge) }}"
                                             data-source="{{ e($item->source) }}"
                                             class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-500/15 px-2 py-1.5 text-[11px] font-semibold text-emerald-50 transition hover:bg-emerald-500/25 sm:px-3 sm:py-2 sm:text-xs">
                                             <i class="fa-solid fa-check text-[11px]"></i>
                                             Approve & Publish
                                         </button>
                                         <form method="POST" action="{{ route('knowledge-suggestions.destroy', $item) }}"
-                                            data-confirm
-                                            data-confirm-message="Hapus suggestion ini?">
+                                            data-confirm data-confirm-message="Hapus suggestion ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
@@ -122,7 +120,8 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-4 py-6 text-center text-slate-300/70">Belum ada suggestion.</td>
+                                <td colspan="4" class="px-4 py-6 text-center text-slate-300/70">Belum ada suggestion.
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -136,8 +135,7 @@
 
     <div id="approve-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
         <div id="approve-overlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-        <div
-            class="relative z-10 w-full max-w-3xl rounded-2xl border border-slate-800/70 bg-gray-950/95 p-6 shadow-2xl">
+        <div class="relative z-10 w-full max-w-3xl rounded-2xl border border-slate-800/70 bg-gray-950/95 p-6 shadow-2xl">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <p class="text-lg font-semibold text-white">Review & Approve</p>
@@ -187,15 +185,17 @@
                     <p class="text-[12px] text-slate-400/80">Jika editor gagal dimuat, textarea ini akan dipakai.</p>
                 </div>
 
-                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-slate-800/60 bg-gray-900/70 px-4 py-3">
+                <div
+                    class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-slate-800/60 bg-gray-900/70 px-4 py-3">
                     <div>
                         <p class="text-sm font-semibold text-white">Publish sekarang</p>
                         <p class="text-xs text-slate-300/70">Kalau dimatikan, akan tersimpan sebagai draft.</p>
                     </div>
-                    <label class="inline-flex cursor-pointer items-center">
-                        <input type="checkbox" name="is_published" value="1" class="sr-only peer" checked>
-                        <div class="relative h-6 w-11 rounded-full bg-slate-700 transition peer-checked:bg-emerald-500/80">
-                            <div class="absolute left-1 top-1 h-4 w-4 rounded-full bg-white transition peer-checked:translate-x-5">
+                    <label class="inline-flex cursor-pointer items-center toggle-switch">
+                        <input type="checkbox" name="is_published" value="1" class="sr-only toggle-input" checked>
+                        <div class="relative h-6 w-11 rounded-full bg-slate-700 toggle-track">
+                            <div
+                                class="absolute left-1 top-1 h-4 w-4 translate-x-0 transform rounded-full bg-white shadow-sm toggle-thumb">
                             </div>
                         </div>
                     </label>
@@ -207,7 +207,7 @@
                         Batal
                     </button>
                     <button type="submit"
-                        class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40 sm:w-auto">
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-cyan-500 via-emerald-500 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:shadow-cyan-500/40 sm:w-auto">
                         Publikasikan
                     </button>
                 </div>
@@ -215,6 +215,27 @@
         </div>
     </div>
 @endsection
+
+@push('head')
+    <style>
+        .toggle-switch .toggle-track {
+            transition: background-color 0.3s ease-out;
+        }
+
+        .toggle-switch .toggle-thumb {
+            transition: transform 0.3s ease-out;
+            will-change: transform;
+        }
+
+        .toggle-switch .toggle-input:checked+.toggle-track {
+            background-color: rgba(16, 185, 129, 0.8);
+        }
+
+        .toggle-switch .toggle-input:checked+.toggle-track .toggle-thumb {
+            transform: translateX(1.25rem);
+        }
+    </style>
+@endpush
 
 @push('scripts')
     <script>
@@ -256,7 +277,8 @@
                 setEditorContent(knowledgeValue);
 
                 const sourceValue = button.dataset.source || '';
-                if (sourceValue && sourceSelect.querySelector(`option[value="${sourceValue.replace(/"/g, '\\"')}"]`)) {
+                if (sourceValue && sourceSelect.querySelector(
+                        `option[value="${sourceValue.replace(/"/g, '\\"')}"]`)) {
                     sourceSelect.value = sourceValue;
                 } else {
                     sourceSelect.selectedIndex = 0;

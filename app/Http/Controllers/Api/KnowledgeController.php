@@ -63,6 +63,12 @@ class KnowledgeController extends Controller
             'source' => ['required', 'string', Rule::in($sources)],
         ]);
 
+        $validated = [
+            'title' => html_entity_decode($validated['title'], ENT_QUOTES | ENT_HTML5),
+            'knowledge' => html_entity_decode($validated['knowledge'], ENT_QUOTES | ENT_HTML5),
+            'source' => html_entity_decode($validated['source'], ENT_QUOTES | ENT_HTML5),
+        ];
+
         $suggestion = KnowledgeSuggestion::create($validated);
 
         $response = response()->json([

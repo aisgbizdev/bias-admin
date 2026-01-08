@@ -5,7 +5,7 @@ use App\Http\Controllers\Api\LogController;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('api')
+Route::middleware(['api', 'api.key'])
     ->withoutMiddleware([Authenticate::class])
     ->group(function () {
         Route::get('/knowledge', [KnowledgeController::class, 'index']);
